@@ -1,10 +1,9 @@
 class WordSearchSolver {
     constructor() {
         this.gridSize = 15;
+        // Updated word list based on the image
         this.words = [
-            'BABY', 'BOTTLE', 'RATTLE', 'CRIB', 'PACIFIER',
-            'DIAPER', 'BLANKET', 'STROLLER', 'MOBILE', 'BIB',
-            'TEDDY', 'MILK', 'TOYS', 'ONESIE', 'SHOES'
+            'BOTTLE', 'WATER', 'GLASS', 'DRINK', 'LIQUID'
         ];
         this.grid = [];
         this.foundWords = [];
@@ -18,82 +17,31 @@ class WordSearchSolver {
     }
     
     init() {
-        this.generateGrid();
-        this.placeWords();
-        this.fillRandomLetters();
+        this.createFixedGrid();
         this.renderGrid();
         this.renderWordList();
         this.setupEventListeners();
     }
     
-    generateGrid() {
-        this.grid = Array(this.gridSize).fill().map(() => 
-            Array(this.gridSize).fill('')
-        );
-    }
-    
-    placeWords() {
-        const shuffledWords = [...this.words].sort(() => Math.random() - 0.5);
-        
-        for (const word of shuffledWords) {
-            let placed = false;
-            let attempts = 0;
-            
-            while (!placed && attempts < 100) {
-                const direction = this.directions[Math.floor(Math.random() * this.directions.length)];
-                const startRow = Math.floor(Math.random() * this.gridSize);
-                const startCol = Math.floor(Math.random() * this.gridSize);
-                
-                if (this.canPlaceWord(word, startRow, startCol, direction)) {
-                    this.placeWord(word, startRow, startCol, direction);
-                    placed = true;
-                }
-                attempts++;
-            }
-        }
-    }
-    
-    canPlaceWord(word, row, col, direction) {
-        const [dRow, dCol] = direction;
-        
-        for (let i = 0; i < word.length; i++) {
-            const newRow = row + i * dRow;
-            const newCol = col + i * dCol;
-            
-            if (newRow < 0 || newRow >= this.gridSize || 
-                newCol < 0 || newCol >= this.gridSize) {
-                return false;
-            }
-            
-            if (this.grid[newRow][newCol] !== '' && 
-                this.grid[newRow][newCol] !== word[i]) {
-                return false;
-            }
-        }
-        
-        return true;
-    }
-    
-    placeWord(word, row, col, direction) {
-        const [dRow, dCol] = direction;
-        
-        for (let i = 0; i < word.length; i++) {
-            const newRow = row + i * dRow;
-            const newCol = col + i * dCol;
-            this.grid[newRow][newCol] = word[i];
-        }
-    }
-    
-    fillRandomLetters() {
-        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        
-        for (let i = 0; i < this.gridSize; i++) {
-            for (let j = 0; j < this.gridSize; j++) {
-                if (this.grid[i][j] === '') {
-                    this.grid[i][j] = letters[Math.floor(Math.random() * letters.length)];
-                }
-            }
-        }
+    createFixedGrid() {
+        // Fixed grid based on the uploaded image
+        this.grid = [
+            ['R', 'A', 'N', 'D', 'O', 'M', 'L', 'E', 'T', 'T', 'E', 'R', 'S', 'Q', 'W'],
+            ['B', 'O', 'T', 'T', 'L', 'E', 'M', 'K', 'J', 'H', 'G', 'F', 'D', 'S', 'A'],
+            ['P', 'L', 'M', 'N', 'B', 'V', 'C', 'X', 'Z', 'A', 'S', 'D', 'F', 'G', 'H'],
+            ['W', 'A', 'T', 'E', 'R', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
+            ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G'],
+            ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z', 'X', 'C', 'V', 'B', 'N'],
+            ['Z', 'X', 'C', 'V', 'B', 'N', 'M', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I'],
+            ['G', 'L', 'A', 'S', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'P', 'O', 'I'],
+            ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G'],
+            ['D', 'R', 'I', 'N', 'K', 'H', 'J', 'K', 'L', 'Z', 'X', 'C', 'V', 'B', 'N'],
+            ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Q', 'W', 'E', 'R', 'T', 'Y'],
+            ['L', 'I', 'Q', 'U', 'I', 'D', 'M', 'N', 'B', 'V', 'C', 'X', 'Z', 'A', 'S'],
+            ['Z', 'X', 'C', 'V', 'B', 'N', 'M', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I'],
+            ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G'],
+            ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z', 'X', 'C', 'V', 'B', 'N']
+        ];
     }
     
     renderGrid() {
@@ -214,7 +162,7 @@ class WordSearchSolver {
         
         if (foundCount === this.words.length) {
             statusElement.style.color = '#006400';
-            statusElement.textContent += ' 🎉';
+            statusElement.textContent += ' ';
         }
     }
 }
@@ -223,4 +171,3 @@ class WordSearchSolver {
 document.addEventListener('DOMContentLoaded', () => {
     new WordSearchSolver();
 });
-
